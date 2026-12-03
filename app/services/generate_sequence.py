@@ -79,7 +79,7 @@ def to_fasta(header: str, sequence: str, line_width: int = 60) -> str:
 def generate_sequence(snp: SNP) -> SequenceResult:
     gene = snp.gene
     pos = snp.pos
-    window = 100
+    window = 150  # 2 * window + 1 = 301bp（プロンプトの「300bp 以上」を満たす）
     line_width = 60
 
     # ① プロンプト生成
