@@ -1,3 +1,7 @@
+# fasta_prompt.txt の仕様「REF は 300bp 以上」に合わせる。
+MIN_SEQUENCE_LENGTH = 300
+
+
 def validate_sequence(fasta: str) -> None:
     """
     Validate the biological correctness and formatting of a FASTA sequence.
@@ -22,7 +26,7 @@ def validate_sequence(fasta: str) -> None:
         raise ValueError("Sequence contains invalid bases")
 
     # --- 長さチェック ---
-    if len(seq) < 50 or len(seq) > 200:
+    if len(seq) < MIN_SEQUENCE_LENGTH:
         raise ValueError(f"Sequence length out of range: {len(seq)}")
 
     # --- GC% チェック ---
